@@ -1,4 +1,4 @@
-""" utils.py """
+"""utils.py"""
 
 import os.path
 import shutil
@@ -91,6 +91,7 @@ def catch_all(the_function: Callable[..., Any]):
         except Exception as e:
             print("got exception", e)
             raise SystemExit(1) from e
+
     return new_function
 
 
@@ -98,7 +99,9 @@ def compress_one_file(_list: list[Any]) -> Any:
     pass
 
 
-def process_one_file(basename: str, full_name: str, compressed_basename: str, full_compressed_name: str, bucket_name: str) -> None:
+def process_one_file(
+    basename: str, full_name: str, compressed_basename: str, full_compressed_name: str, bucket_name: str
+) -> None:
     s3 = boto3.resource("s3")
     bucket = s3.Bucket(bucket_name)
 

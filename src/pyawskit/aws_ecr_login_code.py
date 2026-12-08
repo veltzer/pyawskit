@@ -1,4 +1,4 @@
-""" aws_ecr_login_code.py """
+"""aws_ecr_login_code.py"""
 
 import base64
 import datetime as dt
@@ -16,7 +16,7 @@ KEY = "ecr_password"
 
 
 def handle_data(user: str, password: str, proxy_endpoint: str) -> None:
-    """ really do something with the data
+    """really do something with the data
     It seems that the docker-py is broken as far as auth goes so we use the command line instead.
     client = docker.Client()
     try:
@@ -30,17 +30,21 @@ def handle_data(user: str, password: str, proxy_endpoint: str) -> None:
         sys.exit(1)
     """
     if not is_logged_in(proxy_endpoint):
-        subprocess.check_call([
-            "docker",
-            "login",
-            "--username", user,
-            "--password", password,
-            proxy_endpoint,
-        ])
+        subprocess.check_call(
+            [
+                "docker",
+                "login",
+                "--username",
+                user,
+                "--password",
+                password,
+                proxy_endpoint,
+            ]
+        )
 
 
 def strip_scheme(url: str) -> str:
-    """ strip scheme from url
+    """strip scheme from url
     References:
     - https://stackoverflow.com/questions/21687408/how-to-remove-scheme-from-url-in-python
     """
@@ -49,7 +53,7 @@ def strip_scheme(url: str) -> str:
 
 
 def is_logged_in(proxy_endpoint: str) -> bool:
-    """ return if you are currently logged in to a specific server
+    """return if you are currently logged in to a specific server
     References:
     - https://stackoverflow.com/questions/36022892/how-to-know-if-docker-is-already-logged-in-to-a-docker-registry-server
     """
@@ -66,12 +70,14 @@ def is_logged_in(proxy_endpoint: str) -> bool:
 
 
 def logout(proxy_endpoint: str) -> None:
-    """ logout of docker """
-    subprocess.check_call([
-        "docker",
-        "login",
-        proxy_endpoint,
-    ])
+    """logout of docker"""
+    subprocess.check_call(
+        [
+            "docker",
+            "login",
+            proxy_endpoint,
+        ]
+    )
 
 
 def run() -> None:

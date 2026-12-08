@@ -1,4 +1,4 @@
-""" common.py """
+"""common.py"""
 
 import errno
 import json
@@ -35,11 +35,11 @@ def wait_net_service(
     timeout: int = 600,
 ) -> bool:
     """
-        Wait for network service to appear
-        http://code.activestate.com/recipes/576655-wait-for-network-service-to-appear/
-        :param port:
-        :param server:
-        :param timeout
+    Wait for network service to appear
+    http://code.activestate.com/recipes/576655-wait-for-network-service-to-appear/
+    :param port:
+    :param server:
+    :param timeout
     """
     s = socket.socket()
     # time module is needed to calc timeout shared between two exceptions
@@ -97,21 +97,27 @@ def get_disks() -> list[str]:
 def erase_partition_table(disk: str) -> None:
     logger = logging.getLogger(__name__)
     logger.info("erasing partition table on disk [%s]", disk)
-    subprocess.check_call([
-        "/bin/dd",
-        "if=/dev/zero",
-        f"of={disk}",
-        "bs=4096",
-        "count=1024",
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.check_call(
+        [
+            "/bin/dd",
+            "if=/dev/zero",
+            f"of={disk}",
+            "bs=4096",
+            "count=1024",
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
 
 
 def reread_partition_table() -> None:
     logger = logging.getLogger(__name__)
     logger.info("making OS re-read partition tables...")
-    subprocess.check_call([
-        "/sbin/partprobe",
-    ])
+    subprocess.check_call(
+        [
+            "/sbin/partprobe",
+        ]
+    )
 
 
 def all_regions() -> list[str]:
@@ -127,10 +133,12 @@ def format_device(disk: str, label: str | None = None) -> None:
         disk,
     ]
     if label is not None:
-        args.extend([
-            "-L",
-            label,
-        ])
+        args.extend(
+            [
+                "-L",
+                label,
+            ]
+        )
     subprocess.check_call(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -218,11 +226,13 @@ def mount_disk(disk: str, folder: str) -> None:
     logger.info("mounting the new device [%s, %s]", disk, folder)
     if not os.path.isdir(folder):
         os.makedirs(folder)
-    subprocess.check_call([
-        "/bin/mount",
-        disk,
-        folder,
-    ])
+    subprocess.check_call(
+        [
+            "/bin/mount",
+            disk,
+            folder,
+        ]
+    )
 
 
 ssh_config_pattern = """Host {host}
@@ -248,11 +258,7 @@ def update_etc_hosts(*, all_hosts: bool) -> None:
 
 
 def run_devnull(args: list[str]) -> None:
-    subprocess.check_call(
-        args,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL
-    )
+    subprocess.check_call(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def check_root() -> None:

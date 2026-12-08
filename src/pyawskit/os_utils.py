@@ -1,4 +1,4 @@
-""" os_utils.py """
+"""os_utils.py"""
 
 import enum
 import os.path
@@ -19,11 +19,13 @@ OS_TYPE = "OS_TYPE"
 
 
 def set_timezone() -> None:
-    subprocess.check_call([
-        "timedatectl",
-        "set-timezone",
-        "Asia/Jerusalem",
-    ])
+    subprocess.check_call(
+        [
+            "timedatectl",
+            "set-timezone",
+            "Asia/Jerusalem",
+        ]
+    )
 
 
 def detect_os() -> None:
@@ -33,8 +35,7 @@ def detect_os() -> None:
     """
     os_type = None
     lsb_release = shutil.which("lsb_release")
-    if lsb_release is not None and \
-            subprocess.check_output([lsb_release, "--id", "-s"]).decode().rstrip() == "Ubuntu":
+    if lsb_release is not None and subprocess.check_output([lsb_release, "--id", "-s"]).decode().rstrip() == "Ubuntu":
         os_data[OS_TYPE] = OSType.ubuntu
     if os.path.isfile("/etc/issue"):
         with open("/etc/issue") as f:
@@ -100,8 +101,7 @@ def install_packages() -> None:
             "virtualenv",  # for python virtual envs
             "virtualenvwrapper",  # for a more easy virtual env
         ],
-        OSType.aml: [
-        ],
+        OSType.aml: [],
     }
     # install the packages
     args = [

@@ -1,4 +1,4 @@
-""" devices.py """
+"""devices.py"""
 
 import logging
 import os
@@ -14,11 +14,13 @@ from pyawskit.configs import ConfigWork
 def create_new_device(logger: Logger, disks: list[str]) -> None:
     logger.info("creating the new md device...")
     if ConfigWork.start_stop_queue:
-        subprocess.check_call([
-            "/sbin/udevadm",
-            "control",
-            "--stop-exec-queue",
-        ])
+        subprocess.check_call(
+            [
+                "/sbin/udevadm",
+                "control",
+                "--stop-exec-queue",
+            ]
+        )
     args = [
         ConfigWork.mdadm_binary,
         "--create",
@@ -39,20 +41,24 @@ def check_unmounted(logger: Logger, disks: list[str]) -> None:
         if manager.is_mounted(disk):
             mount_point = manager.get_mount_point(disk)
             logger.info("unmounting device [%s] from [%s]", ConfigWork.device_file, mount_point)
-            subprocess.check_call([
-                "/bin/umount",
-                mount_point,
-            ])
+            subprocess.check_call(
+                [
+                    "/bin/umount",
+                    mount_point,
+                ]
+            )
         else:
             logger.info("device [%s] is not mounted, good", ConfigWork.device_file)
     logger.info("checking if the md device is mounted...[%s]", ConfigWork.device_file)
     if manager.is_mounted(ConfigWork.device_file):
         mount_point = manager.get_mount_point(ConfigWork.device_file)
         logger.info("unmounting device [%s] from [%s]", ConfigWork.device_file, mount_point)
-        subprocess.check_call([
-            "/bin/umount",
-            mount_point,
-        ])
+        subprocess.check_call(
+            [
+                "/bin/umount",
+                mount_point,
+            ]
+        )
         logger.info("unmount of [%s] was ok", ConfigWork.device_file)
     else:
         logger.info("device [%s] is not mounted, good...", ConfigWork.device_file)
@@ -111,11 +117,15 @@ def unify_disks() -> None:
     logger.info("checking if device exists [%s]", ConfigWork.device_file)
     if os.path.exists(ConfigWork.device_file):
         logger.info("stopping md on the current device [%s]", ConfigWork.device_file)
-        subprocess.check_call([
-            ConfigWork.mdadm_binary,
-            "--stop",
-            ConfigWork.device_file,
-        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.check_call(
+            [
+                ConfigWork.mdadm_binary,
+                "--stop",
+                ConfigWork.device_file,
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
         logger.info("stopped md on [%s] successfully...", ConfigWork.device_file)
     else:
         logger.info("no md [%s], good", ConfigWork.device_file)
@@ -127,22 +137,28 @@ def unify_disks() -> None:
     create_new_device(logger, disks)
 
     if ConfigWork.start_stop_queue:
-        subprocess.check_call([
-            "/sbin/udevadm",
-            "control",
-            "--start-exec-queue",
-        ])
+        subprocess.check_call(
+            [
+                "/sbin/udevadm",
+                "control",
+                "--start-exec-queue",
+            ]
+        )
 
     # removed writing /etc/mdadm because it was causing problems
     if ConfigWork.write_etc_mdadm:
         logger.info("writing the details of the new device in [%s]", ConfigWork.mdadm_config_file)
         with open(ConfigWork.mdadm_config_file, "a") as mdadm_handle:
-            subprocess.check_call([
-                ConfigWork.mdadm_binary,
-                "--detail",
-                "--scan",
-                "--verbose",
-            ], stdout=mdadm_handle, stderr=subprocess.DEVNULL)
+            subprocess.check_call(
+                [
+                    ConfigWork.mdadm_binary,
+                    "--detail",
+                    "--scan",
+                    "--verbose",
+                ],
+                stdout=mdadm_handle,
+                stderr=subprocess.DEVNULL,
+            )
 
     pyawskit.common.format_device(ConfigWork.device_file, label=ConfigWork.name_of_raid_device)
 
@@ -150,15 +166,17 @@ def unify_disks() -> None:
 
     if ConfigWork.add_line_to_fstab:
         logger.info("checking if need to add line to [%s] for mount on reboot...", ConfigWork.fstab_filename)
-        line_to_add = " ".join([
-            # ConfigWork.device_file,
-            f"LABEL={ConfigWork.name_of_raid_device}",
-            ConfigWork.mount_point,
-            ConfigWork.file_system_type,
-            "defaults",
-            "0",
-            "0",
-        ])
+        line_to_add = " ".join(
+            [
+                # ConfigWork.device_file,
+                f"LABEL={ConfigWork.name_of_raid_device}",
+                ConfigWork.mount_point,
+                ConfigWork.file_system_type,
+                "defaults",
+                "0",
+                "0",
+            ]
+        )
         found_line_to_add = False
         with open(ConfigWork.fstab_filename) as file_handle:
             for raw_line in file_handle:

@@ -26,15 +26,15 @@ WRITE_FILE = True
 
 
 def handle_data(url: str, short_url: str, password: str, *, replace: bool) -> None:
-    """ really handle the data """
+    """really handle the data"""
     if USE_ENV:
         url = str(furl(url).set(username=USERNAME, password=password).add(path="simple/"))
         print(f"export CODEARTIFACT_AUTH_TOKEN={password}")
-        print(f"export npm_config_registry=\"{url}\"")
+        print(f'export npm_config_registry="{url}"')
         print(f"export npm_config_{url}:always_auth=true")
         print("export npm_config_always_auth=true")
         print(f"export npm_config_{url}:_authToken={password}")
-        print(f"export npm_config__authToken=\"{password}\"")
+        print(f'export npm_config__authToken="{password}"')
     if WRITE_FILE:
         filename = os.path.join(os.getcwd(), ".npmrc")
         if not os.path.isfile(filename) or replace:

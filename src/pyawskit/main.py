@@ -1,4 +1,4 @@
-""" main.py """
+"""main.py"""
 
 import multiprocessing
 import os
@@ -296,8 +296,7 @@ def role_get() -> None:
 
 @register_endpoint(
     description="Check if you have an internet connection",
-    configs=[
-    ],
+    configs=[],
 )
 def inet_check() -> None:
     if pyawskit.inet.check():
@@ -308,8 +307,7 @@ def inet_check() -> None:
 
 @register_endpoint(
     description="Get your public IP address",
-    configs=[
-    ],
+    configs=[],
 )
 def inet_my_ip() -> None:
     print(pyawskit.inet.my_ip())

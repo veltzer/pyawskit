@@ -1,4 +1,4 @@
-""" aws.py """
+"""aws.py"""
 
 import logging
 from time import sleep
@@ -31,6 +31,7 @@ def log_func_name(func: Callable[..., Any]):
         logger = logging.getLogger(__name__)
         logger.info(func.__name__)
         return func(*kw, **tw)
+
     return inner
 
 

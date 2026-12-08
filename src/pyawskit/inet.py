@@ -1,4 +1,4 @@
-""" inet.py """
+"""inet.py"""
 
 import urllib.request
 

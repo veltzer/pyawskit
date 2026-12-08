@@ -15,8 +15,8 @@ KEY = "codeartifact_pip_config"
 
 
 def handle_data(url: str | furl) -> None:
-    """ really do something with the data """
-    print(f"export PIP_INDEX_URL=\"{url}\"")
+    """really do something with the data"""
+    print(f'export PIP_INDEX_URL="{url}"')
 
 
 def run() -> None:
