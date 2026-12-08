@@ -7,48 +7,48 @@ name = "pyawskit"
 version = "0.1.87"
 requires-python = ">=3.14"
 authors = [
-	{ name = "Mark Veltzer", email = "mark.veltzer@gmail.com" }
+	{ name = "Mark Veltzer", email = "mark.veltzer@gmail.com" },
 ]
 maintainers = [
-	{ name = "Mark Veltzer", email = "mark.veltzer@gmail.com" }
+	{ name = "Mark Veltzer", email = "mark.veltzer@gmail.com" },
 ]
 description = "Pyawskit is your AWS Swiss Army Knife"
 readme = "README.md"
 license = "MIT"
-keywords=[
-    "aws",
-    "utils",
-    "python",
-    "api",
-    "command",
-    "line",
+keywords = [
+	"aws",
+	"utils",
+	"python",
+	"api",
+	"command",
+	"line",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Environment :: Console",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.14",
-    "Topic :: Utilities",
-    "License :: OSI Approved :: MIT License",
+	"Development Status :: 4 - Beta",
+	"Environment :: Console",
+	"Operating System :: OS Independent",
+	"Programming Language :: Python",
+	"Programming Language :: Python :: 3",
+	"Programming Language :: Python :: 3 :: Only",
+	"Programming Language :: Python :: 3.14",
+	"Topic :: Utilities",
+	"License :: OSI Approved :: MIT License",
 ]
 dependencies = [
-    "pylogconf",
-    "pyfakeuse",
-    "pypipegzip",
-    "tqdm",
-    "requests",
-    "boto3",
-    "pymount",
-    "ujson",
-    "sultan",
-    "pytconf",
-    "pyapikey",
-    "furl",
-    "docker-py",
-    "botocore",
+	"pylogconf",
+	"pyfakeuse",
+	"pypipegzip",
+	"tqdm",
+	"requests",
+	"boto3",
+	"pymount",
+	"ujson",
+	"sultan",
+	"pytconf",
+	"pyapikey",
+	"furl",
+	"docker-py",
+	"botocore",
 ]
 
 [project.urls]
@@ -74,18 +74,18 @@ packages = ["src/pyawskit"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "src/pyawskit/",
-    "README.md",
-    "LICENSE",
-    "pyproject.toml"
+	"src/pyawskit/",
+	"README.md",
+	"LICENSE",
+	"pyproject.toml",
 ]
 exclude = [
-    ".gitignore",
-    ".github/",
-    "tests/",
-    "docs/",
-    "config/",
-    "*.md",
+	".gitignore",
+	".github/",
+	"tests/",
+	"docs/",
+	"config/",
+	"*.md",
 ]
 
 [tool.pyrefly]
@@ -95,8 +95,8 @@ exclude = [
 min-severity = "warn"
 python-version = "3.14"
 search-path = [
-    "src",
-    ".",
+	"src",
+	".",
 ]
 
 [tool.pyrefly.errors]
@@ -119,10 +119,10 @@ prerelease = "disallow"
 
 [dependency-groups]
 dev = [
-    "pyrefly",
-    "pytest",
-    "ruff",
-    "sphinx",
-    "types-requests",
-    "types-tqdm",
+	"pyrefly",
+	"pytest",
+	"ruff",
+	"sphinx",
+	"types-requests",
+	"types-tqdm",
 ]
